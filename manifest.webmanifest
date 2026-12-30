@@ -1,0 +1,16 @@
+{
+  "id": "./",
+  "name": "하루, 일본어",
+  "short_name": "하루일본어",
+  "description": "하루 20분, 일본어 기초부터 JLPT까지 차근차근 공부해요.",
+  "lang": "ko",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#f6f5f1",
+  "theme_color": "#f6f5f1",
+  "icons": [
+    { "src": "icons/icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable" }
+  ]
+}
