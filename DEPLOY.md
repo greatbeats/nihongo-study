@@ -13,4 +13,11 @@ HTTPS로 배포된 사이트를 모바일 Chrome 또는 Safari에서 열고 브�
 
 ## 여러 기기 간 계정 동기화
 
-동기화는 Supabase 프로젝트가 있어야 활성화할 수 있습니다. 프로젝트 URL과 공개 anon key를 준비한 뒤 인증과 사용자별 저장 테이블/RLS를 연결해야 합니다. 비밀 service-role key는 브라우저 앱에 넣지 않습니다. 현재 앱은 계정 동기화를 연결하지 않았으며, 로컬 기록을 유지합니다.
+로그인은 비밀번호 없는 이메일 링크 방식입니다. Supabase 프로젝트가 준비되면 아래 순서로 켭니다.
+
+1. Supabase 프로젝트의 **SQL Editor**에서 `SUPABASE_SETUP.sql` 내용을 실행합니다. 이 테이블은 사용자 본인의 학습 기록만 읽고 쓸 수 있도록 RLS 정책을 사용합니다.
+2. Supabase의 **Connect** 화면에서 Project URL과 publishable key(구 프로젝트는 anon key)를 복사해 `supabase-config.js`의 `url`과 `publishableKey`에 넣습니다.
+3. Supabase **Authentication → URL Configuration**에서 Site URL을 `https://greatbeats.github.io/nihongo-study/`로 설정하고, 같은 주소를 Redirect URLs에도 추가합니다.
+4. 이 변경을 `main`에 push하면 이메일 로그인과 기기 간 학습 기록 동기화가 활성화됩니다.
+
+비밀 `service_role`/secret key는 브라우저 앱에 넣지 않습니다. 아직 Supabase 설정값이 비어 있으면 앱은 로그인 없이 현재 기기에 학습 기록을 저장합니다.
