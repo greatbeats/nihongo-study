@@ -25,6 +25,7 @@
         <button class="nav-item" data-page="grammar"><span class="nav-icon">◉</span>문법 연습</button>
         <button class="nav-item" data-page="jlpt"><span class="nav-icon">◇</span>JLPT 준비</button>
       </nav>
+      <button class="usage-settings" id="usageSettings" type="button" hidden>이용 통계 설정</button>
       <div class="sidebar-bottom">
         <div class="mini-streak"><span class="flame">✦</span><div><strong id="sideStreak">0일 연속</strong><small>오늘도 한 걸음씩!</small></div></div>
         <button class="profile" id="profileButton" type="button"><span class="avatar">学</span><span class="profile-copy"><strong id="profileName">나의 학습</strong><small id="profileMeta">로그인하면 기록을 동기화해요</small></span><span class="more">›</span></button>
@@ -36,6 +37,19 @@
     </main>
   </div>
   <div id="toast" class="toast" role="status"></div>
+  <section class="usage-consent" id="usageConsent" role="dialog" aria-labelledby="usageConsentTitle" aria-describedby="usageConsentCopy" hidden>
+    <div class="usage-consent-mark">↗</div>
+    <div class="usage-consent-copy">
+      <h2 id="usageConsentTitle">기기별 이용 통계 참여</h2>
+      <p id="usageConsentCopy">동의하면 무작위 기기 ID와 접속 날짜만 이용 통계에 기록돼요. 기록은 최대 180일 보관하고, 닉네임·이메일·학습 기록은 수집하지 않아요. 참여하지 않아도 앱을 그대로 쓸 수 있어요.</p>
+      <p class="usage-consent-status" id="usageConsentStatus"></p>
+    </div>
+    <div class="usage-consent-actions">
+      <button id="usageOptOut" class="usage-button quiet" type="button">참여 안 함</button>
+      <button id="usageOptIn" class="usage-button primary" type="button">동의하고 참여</button>
+      <button id="usageClose" class="usage-button quiet close" type="button">닫기</button>
+    </div>
+  </section>
   <script src="supabase-config.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <script src="app.js"></script>
